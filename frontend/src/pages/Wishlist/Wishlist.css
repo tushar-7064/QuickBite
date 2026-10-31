@@ -1,0 +1,21 @@
+.wishlist-page {
+  min-height: 80vh;
+  padding: 60px 20px;
+  background: #f8f9fa;
+}
+
+.wishlist-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.wishlist-container h1 {
+  margin-bottom: 30px;
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}

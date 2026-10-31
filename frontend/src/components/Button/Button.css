@@ -1,0 +1,134 @@
+.custom-button {
+  border: none;
+  outline: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   VARIANTS
+========================= */
+
+.button-primary {
+  background: #ff6b35;
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background: #e85b2d;
+  transform: translateY(-2px);
+}
+
+.button-secondary {
+  background: #374151;
+  color: #ffffff;
+}
+
+.button-secondary:hover {
+  background: #1f2937;
+}
+
+.button-success {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.button-success:hover {
+  background: #16a34a;
+}
+
+.button-danger {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.button-danger:hover {
+  background: #dc2626;
+}
+
+.button-outline {
+  background: transparent;
+  color: #ff6b35;
+  border: 1px solid #ff6b35;
+}
+
+.button-outline:hover {
+  background: #ff6b35;
+  color: #ffffff;
+}
+
+/* =========================
+   SIZES
+========================= */
+
+.button-small {
+  padding: 8px 15px;
+  font-size: 13px;
+}
+
+.button-medium {
+  padding: 12px 20px;
+}
+
+.button-large {
+  padding: 15px 28px;
+  font-size: 16px;
+}
+
+/* =========================
+   ICON
+========================= */
+
+.button-icon {
+  display: flex;
+  align-items: center;
+}
+
+/* =========================
+   FULL WIDTH
+========================= */
+
+.button-full {
+  width: 100%;
+}
+
+/* =========================
+   DISABLED
+========================= */
+
+.custom-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.button-spinner {
+  animation: buttonSpin 1s linear infinite;
+}
+
+@keyframes buttonSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

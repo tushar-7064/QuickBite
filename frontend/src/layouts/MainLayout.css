@@ -1,0 +1,35 @@
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+.main-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+/*
+   Navbar fixed hai, isliye 80px top space diya gaya hai.
+*/
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+  .main-content {
+    padding-top: 75px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding-top: 68px;
+  }
+}

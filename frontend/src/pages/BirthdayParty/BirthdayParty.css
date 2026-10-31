@@ -1,0 +1,554 @@
+/* =========================================================
+   QUICKBITE - BIRTHDAY PARTY
+   Premium / Rich / Professional Design
+========================================================= */
+
+.birthday-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f9fc;
+  color: #182333;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.birthday-hero {
+  position: relative;
+  padding: 95px 20px 105px;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.9), transparent 28%),
+    radial-gradient(circle at 85% 20%, rgba(255, 112, 67, 0.14), transparent 30%),
+    linear-gradient(135deg, #fff7f2 0%, #fff 48%, #fff4ee 100%);
+  text-align: center;
+  border-bottom: 1px solid #f0e4de;
+}
+
+.birthday-hero::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 87, 34, 0.07);
+  top: -120px;
+  left: -80px;
+}
+
+.birthday-hero::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 193, 7, 0.08);
+  right: -70px;
+  bottom: -100px;
+}
+
+.birthday-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.birthday-emoji {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow:
+    0 15px 35px rgba(255, 87, 34, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.05);
+  font-size: 54px;
+  animation: birthdayFloat 3s ease-in-out infinite;
+}
+
+@keyframes birthdayFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.birthday-hero h1 {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #182333;
+}
+
+.birthday-hero h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  margin: 22px auto 22px;
+  border-radius: 10px;
+  background: #ff5722;
+}
+
+.birthday-hero p {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #687384;
+}
+
+
+/* =========================================================
+   PACKAGES SECTION
+========================================================= */
+
+.birthday-packages {
+  padding: 90px 20px;
+  background: #ffffff;
+}
+
+.birthday-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.birthday-section-title {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.birthday-section-title span {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #ff5722;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.birthday-section-title h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: #182333;
+}
+
+.birthday-section-title p {
+  max-width: 650px;
+  margin: 15px auto 0;
+  color: #707987;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   PACKAGE GRID
+========================================================= */
+
+.birthday-package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+
+/* =========================================================
+   PACKAGE CARD
+========================================================= */
+
+.birthday-package-card {
+  position: relative;
+  padding: 38px 30px 34px;
+  background: #ffffff;
+  border: 1px solid #edf0f4;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(24, 35, 51, 0.07);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.birthday-package-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ff5722;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.birthday-package-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 87, 34, 0.22);
+  box-shadow: 0 22px 48px rgba(24, 35, 51, 0.13);
+}
+
+.birthday-package-card:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* =========================================================
+   PACKAGE ICON
+========================================================= */
+
+.birthday-package-icon {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff4ef, #fff9f6);
+  box-shadow: inset 0 0 0 1px rgba(255, 87, 34, 0.08);
+  font-size: 40px;
+  transition: transform 0.3s ease;
+}
+
+.birthday-package-card:hover .birthday-package-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+
+/* =========================================================
+   PACKAGE TEXT
+========================================================= */
+
+.birthday-package-card h3 {
+  margin: 0 0 13px;
+  color: #182333;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.birthday-package-card p {
+  min-height: 74px;
+  margin: 0 auto 24px;
+  color: #707987;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.birthday-price {
+  margin-bottom: 25px;
+  color: #ff5722;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.birthday-price::before {
+  content: "Starting from ";
+  display: block;
+  margin-bottom: 4px;
+  color: #9aa2ad;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   BOOK BUTTON
+========================================================= */
+
+.birthday-book-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 11px;
+  background: #ff5722;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.2);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.birthday-book-btn:hover {
+  background: #e64a19;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255, 87, 34, 0.28);
+}
+
+.birthday-book-btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   BENEFITS SECTION
+========================================================= */
+
+.birthday-benefits {
+  padding: 90px 20px;
+  background: #f6f8fb;
+  border-top: 1px solid #edf0f4;
+}
+
+.birthday-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.birthday-benefit {
+  padding: 32px 22px;
+  background: #ffffff;
+  border: 1px solid #edf0f4;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(24, 35, 51, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.birthday-benefit:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(24, 35, 51, 0.09);
+}
+
+.birthday-benefit-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #fff4ef;
+  font-size: 31px;
+}
+
+.birthday-benefit h3 {
+  margin: 0 0 10px;
+  color: #182333;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.birthday-benefit p {
+  margin: 0;
+  color: #747d89;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   CTA SECTION
+========================================================= */
+
+.birthday-cta {
+  position: relative;
+  padding: 85px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.1), transparent 25%),
+    radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.08), transparent 25%),
+    #111827;
+  text-align: center;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.birthday-cta::before {
+  content: "🎈";
+  position: absolute;
+  left: 8%;
+  top: 30px;
+  font-size: 48px;
+  opacity: 0.35;
+}
+
+.birthday-cta::after {
+  content: "🎉";
+  position: absolute;
+  right: 8%;
+  bottom: 25px;
+  font-size: 48px;
+  opacity: 0.35;
+}
+
+.birthday-cta h2 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+}
+
+.birthday-cta p {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #c8d0dc;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.birthday-cta-btn {
+  position: relative;
+  z-index: 2;
+  padding: 14px 34px;
+  border: none;
+  border-radius: 11px;
+  background: #ff5722;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 87, 34, 0.25);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.birthday-cta-btn:hover {
+  background: #ff7043;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(255, 87, 34, 0.32);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .birthday-package-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .birthday-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .birthday-hero {
+    padding: 65px 18px 75px;
+  }
+
+  .birthday-emoji {
+    width: 82px;
+    height: 82px;
+    font-size: 44px;
+    border-radius: 22px;
+  }
+
+  .birthday-hero h1 {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+
+  .birthday-hero p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .birthday-packages {
+    padding: 65px 18px;
+  }
+
+  .birthday-package-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .birthday-package-card {
+    padding: 32px 24px;
+  }
+
+  .birthday-benefits {
+    padding: 65px 18px;
+  }
+
+  .birthday-benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .birthday-section-title {
+    margin-bottom: 38px;
+  }
+
+  .birthday-section-title h2 {
+    font-size: 30px;
+  }
+
+  .birthday-cta {
+    padding: 65px 18px;
+  }
+
+  .birthday-cta h2 {
+    font-size: 30px;
+  }
+
+  .birthday-cta p {
+    font-size: 15px;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.birthday-book-btn:focus-visible,
+.birthday-cta-btn:focus-visible {
+  outline: 3px solid rgba(255, 87, 34, 0.35);
+  outline-offset: 3px;
+}

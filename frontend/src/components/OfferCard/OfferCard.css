@@ -1,0 +1,75 @@
+.offer-card {
+  height: 300px;
+  border-radius: 25px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.offer-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 40px;
+  color: white;
+}
+
+.offer-tag {
+  background: #ff6b35;
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 25px;
+  width: max-content;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.offer-overlay h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.offer-overlay p {
+  max-width: 350px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.offer-overlay button {
+  width: 160px;
+  height: 50px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff6b35;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.offer-overlay button:hover {
+  background: #ff6b35;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .offer-card {
+    height: 240px;
+  }
+
+  .offer-overlay {
+    padding: 25px;
+  }
+
+  .offer-overlay h2 {
+    font-size: 28px;
+  }
+}

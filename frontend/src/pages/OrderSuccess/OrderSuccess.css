@@ -1,0 +1,492 @@
+/* =====================================================
+   ORDER SUCCESS PAGE
+   ===================================================== */
+
+.order-success-page {
+  min-height: 100vh;
+  padding: 60px 20px 80px;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* =====================================================
+   SUCCESS ICON
+   ===================================================== */
+
+.success-icon-wrapper {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #eaf8ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  animation: successPop 0.5s ease;
+}
+
+.success-icon-wrapper svg {
+  color: #20a65a;
+  font-size: 62px;
+}
+
+@keyframes successPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* =====================================================
+   TITLE
+   ===================================================== */
+
+.order-success-page > h1 {
+  margin: 0;
+  color: #222;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.success-message {
+  max-width: 600px;
+  margin: 10px 0 30px;
+  color: #777;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   ORDER CARD
+   ===================================================== */
+
+.success-order-card {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =====================================================
+   ORDER HEADER
+   ===================================================== */
+
+.success-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.success-order-header span {
+  display: block;
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.success-order-header h2 {
+  margin: 0;
+  color: #222;
+  font-size: 22px;
+}
+
+.paid-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #eaf8ef;
+  color: #168344;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.paid-badge svg {
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   DIVIDER
+   ===================================================== */
+
+.success-divider {
+  height: 1px;
+  background: #eeeeee;
+  margin: 24px 0;
+}
+
+
+/* =====================================================
+   INFO GRID
+   ===================================================== */
+
+.success-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.success-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.success-info-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 9px;
+  background: #fff0e9;
+  color: #ff6b35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-info-item span {
+  display: block;
+  color: #999;
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.success-info-item strong {
+  display: block;
+  color: #333;
+  font-size: 12px;
+}
+
+.success-status {
+  color: #ff6b35 !important;
+}
+
+
+/* =====================================================
+   ITEMS
+   ===================================================== */
+
+.success-items-section {
+  margin-top: 30px;
+}
+
+.success-items-section h3,
+.success-address h3 {
+  margin: 0 0 15px;
+  color: #222;
+  font-size: 17px;
+}
+
+.success-food-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.success-food-image {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  border-radius: 9px;
+  background: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.success-food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.success-food-image svg {
+  color: #aaa;
+  font-size: 22px;
+}
+
+.success-food-details {
+  flex: 1;
+}
+
+.success-food-details strong {
+  display: block;
+  color: #333;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.success-food-details span {
+  color: #999;
+  font-size: 12px;
+}
+
+.success-food-price {
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   PRICE SUMMARY
+   ===================================================== */
+
+.success-price-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeeee;
+}
+
+.success-price-section > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.success-price-section strong {
+  color: #333;
+}
+
+.success-total-row {
+  margin-top: 10px;
+  padding-top: 15px !important;
+  border-top: 1px dashed #dddddd;
+  color: #222 !important;
+  font-size: 17px !important;
+}
+
+.success-total-row strong {
+  color: #ff6b35;
+  font-size: 19px;
+}
+
+
+/* =====================================================
+   ADDRESS
+   ===================================================== */
+
+.success-address {
+  margin-top: 25px;
+  padding: 18px;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+.success-address h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.success-address h3 svg {
+  color: #ff6b35;
+}
+
+.success-address p {
+  margin: 4px 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.success-address strong {
+  color: #333;
+}
+
+
+/* =====================================================
+   ACTION BUTTONS
+   ===================================================== */
+
+.success-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.success-actions button {
+  min-height: 44px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.track-order-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: #ff6b35;
+  color: #ffffff;
+}
+
+.track-order-btn:hover {
+  background: #e85b28;
+  transform: translateY(-1px);
+}
+
+.view-orders-btn {
+  border: 1px solid #ff6b35;
+  background: #ffffff;
+  color: #ff6b35;
+}
+
+.view-orders-btn:hover {
+  background: #fff5f1;
+}
+
+.continue-shopping-btn {
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  color: #555;
+}
+
+.continue-shopping-btn:hover {
+  background: #f5f5f5;
+}
+
+
+/* =====================================================
+   LOADING
+   ===================================================== */
+
+.order-success-loading {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+}
+
+.success-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #eeeeee;
+  border-top-color: #ff6b35;
+  border-radius: 50%;
+  animation: successSpin 0.8s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes successSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =====================================================
+   NOT FOUND
+   ===================================================== */
+
+.order-not-found {
+  margin-top: 100px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.order-not-found h2 {
+  margin: 0 0 10px;
+  color: #222;
+}
+
+.order-not-found p {
+  color: #777;
+}
+
+.order-not-found button {
+  margin-top: 15px;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: #ff6b35;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 800px) {
+  .success-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .success-order-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+@media (max-width: 550px) {
+  .order-success-page {
+    padding: 35px 12px 60px;
+  }
+
+  .order-success-page > h1 {
+    font-size: 25px;
+  }
+
+  .success-order-card {
+    padding: 18px;
+  }
+
+  .success-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .success-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .success-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}

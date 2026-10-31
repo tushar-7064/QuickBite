@@ -1,0 +1,279 @@
+/* =========================================
+   ADMIN HEADER
+========================================= */
+
+.admin-header {
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 0 30px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #eeeeee;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 900;
+}
+
+
+/* =========================================
+   LEFT
+========================================= */
+
+.admin-header-left {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+.admin-menu-button {
+  display: none;
+
+  width: 40px;
+  height: 40px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #eeeeee;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #555555;
+
+  font-size: 17px;
+
+  cursor: pointer;
+}
+
+.admin-header-left h2 {
+  margin: 0 0 3px;
+
+  color: #222222;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-header-left span {
+  color: #999999;
+
+  font-size: 11px;
+}
+
+
+/* =========================================
+   RIGHT
+========================================= */
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+.admin-notification-button {
+  position: relative;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #eeeeee;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #666666;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  transition: all 0.2s ease;
+}
+
+.admin-notification-button:hover {
+  border-color: #ffcfbd;
+
+  background: #fff7f3;
+
+  color: #ff6b35;
+}
+
+.admin-notification-button span {
+  position: absolute;
+
+  top: 7px;
+  right: 7px;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ff6b35;
+
+  border: 2px solid #ffffff;
+}
+
+
+/* =========================================
+   USER
+========================================= */
+
+.admin-header-user {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding-left: 14px;
+
+  border-left: 1px solid #eeeeee;
+}
+
+.admin-header-avatar {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #ff6b35;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-header-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header-user-info strong {
+  color: #333333;
+
+  font-size: 12px;
+}
+
+.admin-header-user-info span {
+  margin-top: 2px;
+
+  color: #999999;
+
+  font-size: 10px;
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.admin-header-logout {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #fff3ef;
+
+  color: #e85320;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  transition: all 0.2s ease;
+}
+
+.admin-header-logout:hover {
+  background: #ff6b35;
+  color: #ffffff;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+  .admin-header {
+    padding: 0 20px;
+  }
+
+  .admin-menu-button {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-header {
+    height: 64px;
+
+    padding: 0 15px;
+  }
+
+  .admin-header-left {
+    gap: 10px;
+  }
+
+  .admin-header-left h2 {
+    font-size: 15px;
+  }
+
+  .admin-header-left span {
+    display: none;
+  }
+
+  .admin-header-right {
+    gap: 8px;
+  }
+
+  .admin-header-user {
+    padding-left: 8px;
+  }
+
+  .admin-header-user-info {
+    display: none;
+  }
+
+  .admin-notification-button,
+  .admin-header-logout {
+    width: 35px;
+    height: 35px;
+  }
+
+  .admin-header-avatar {
+    width: 35px;
+    height: 35px;
+  }
+}

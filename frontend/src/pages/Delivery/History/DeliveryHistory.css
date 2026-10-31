@@ -1,0 +1,146 @@
+.delivery-history-page {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f6f7fb;
+}
+
+.delivery-history-header {
+  margin-bottom: 25px;
+}
+
+.delivery-history-header h1 {
+  margin: 0 0 7px;
+  color: #222;
+  font-size: 30px;
+}
+
+.delivery-history-header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Summary */
+
+.delivery-history-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 250px);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.history-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.history-summary-card > svg {
+  font-size: 25px;
+  color: #ff6b35;
+}
+
+.history-summary-card span {
+  color: #888;
+  font-size: 11px;
+}
+
+.history-summary-card h2 {
+  margin: 5px 0 0;
+  color: #222;
+  font-size: 21px;
+}
+
+/* Search */
+
+.delivery-history-search {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.delivery-history-search svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.delivery-history-search input {
+  width: 100%;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 0 15px 0 42px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+}
+
+.delivery-history-search input:focus {
+  border-color: #ff6b35;
+}
+
+/* Table */
+
+.delivery-history-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.delivery-history-table {
+  overflow-x: auto;
+}
+
+.delivery-history-table table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.delivery-history-table th {
+  padding: 15px;
+  background: #fafafa;
+  color: #888;
+  text-align: left;
+  font-size: 10px;
+}
+
+.delivery-history-table td {
+  padding: 15px;
+  color: #555;
+  font-size: 11px;
+  border-bottom: 1px solid #eee;
+}
+
+.history-earning {
+  color: #16a34a;
+}
+
+.history-delivered {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .delivery-history-page {
+    padding: 20px 15px;
+  }
+
+  .delivery-history-summary {
+    grid-template-columns: 1fr;
+  }
+}

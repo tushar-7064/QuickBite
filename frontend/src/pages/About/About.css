@@ -1,0 +1,839 @@
+/* =========================================================
+   ABOUT PAGE - QUICKBITE
+   Professional / Rich / Responsive UI
+========================================================= */
+
+/* ---------- PAGE ---------- */
+
+.about-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f8fa;
+  color: #17212b;
+  font-family: "Poppins", Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* =========================================================
+   ABOUT HERO / MAIN CONTENT
+========================================================= */
+
+.about-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 0 80px;
+}
+
+/* Main white card */
+
+.about-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 65px 60px;
+  box-shadow:
+    0 15px 45px rgba(20, 30, 40, 0.08),
+    0 3px 12px rgba(20, 30, 40, 0.04);
+  overflow: hidden;
+}
+
+/* Decorative orange shape */
+
+.about-card::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 107, 53, 0.06);
+  top: -120px;
+  right: -80px;
+}
+
+.about-card::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 107, 53, 0.04);
+  bottom: -90px;
+  left: -70px;
+}
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.about-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+
+  background: #fff1eb;
+  color: #ff6336;
+
+  border-radius: 50px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  margin-bottom: 22px;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.about-title {
+  position: relative;
+  z-index: 2;
+
+  margin: 0 0 25px;
+
+  font-size: 54px;
+  line-height: 1.12;
+  font-weight: 700;
+
+  letter-spacing: -1.5px;
+  color: #18212b;
+}
+
+.about-title span {
+  color: #ff6336;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.about-description {
+  position: relative;
+  z-index: 2;
+
+  max-width: 980px;
+
+  margin: 0 0 18px;
+
+  color: #637181;
+
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.about-description:last-of-type {
+  margin-bottom: 45px;
+}
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.about-features {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 22px;
+
+  margin-top: 40px;
+}
+
+/* Feature card */
+
+.about-feature {
+  position: relative;
+
+  min-height: 180px;
+
+  padding: 28px 25px;
+
+  background: #f8f9fb;
+
+  border: 1px solid #edf0f3;
+
+  border-radius: 20px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  overflow: hidden;
+}
+
+.about-feature::before {
+  content: "";
+
+  position: absolute;
+
+  width: 5px;
+  height: 55px;
+
+  left: 0;
+  top: 28px;
+
+  background: #ff6336;
+
+  border-radius: 0 5px 5px 0;
+}
+
+/* Hover */
+
+.about-feature:hover {
+  transform: translateY(-7px);
+
+  border-color: rgba(255, 99, 54, 0.25);
+
+  box-shadow:
+    0 15px 35px rgba(31, 41, 55, 0.09),
+    0 5px 12px rgba(255, 99, 54, 0.06);
+
+  background: #ffffff;
+}
+
+/* =========================================================
+   FEATURE ICON
+========================================================= */
+
+.about-feature-icon {
+  width: 54px;
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background: #fff0e9;
+
+  font-size: 26px;
+
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   FEATURE TITLE
+========================================================= */
+
+.about-feature h3 {
+  margin: 0 0 10px;
+
+  font-size: 19px;
+  font-weight: 700;
+
+  color: #18212b;
+}
+
+/* =========================================================
+   FEATURE DESCRIPTION
+========================================================= */
+
+.about-feature p {
+  margin: 0;
+
+  color: #718096;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   WHY QUICKBITE SECTION
+========================================================= */
+
+.about-why {
+  width: 100%;
+
+  padding: 95px 0;
+
+  background:
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(255, 107, 53, 0.12),
+      transparent 25%
+    ),
+    linear-gradient(
+      135deg,
+      #111b28 0%,
+      #172330 55%,
+      #111923 100%
+    );
+
+  color: white;
+}
+
+.about-why-container {
+  width: 90%;
+  max-width: 1200px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 1.1fr 0.9fr;
+
+  gap: 70px;
+
+  align-items: center;
+}
+
+/* Left */
+
+.about-why-content {
+  max-width: 650px;
+}
+
+.about-why-label {
+  display: inline-block;
+
+  color: #ff7043;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 18px;
+}
+
+.about-why-content h2 {
+  margin: 0 0 22px;
+
+  color: #ffffff;
+
+  font-size: 52px;
+
+  line-height: 1.1;
+
+  letter-spacing: -1px;
+}
+
+.about-why-content h2 span {
+  color: #ff7043;
+}
+
+.about-why-content p {
+  margin: 0 0 30px;
+
+  color: #b9c6d4;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+/* =========================================================
+   WHY BUTTON
+========================================================= */
+
+.about-order-btn {
+  display: inline-flex;
+
+  align-items: center;
+  gap: 12px;
+
+  padding: 15px 25px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #ff6336;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.about-order-btn:hover {
+  background: #ff4d1f;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 25px rgba(255, 99, 54, 0.3);
+}
+
+/* =========================================================
+   FOOD VISUAL
+========================================================= */
+
+.about-food-visual {
+  position: relative;
+
+  min-height: 360px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main circle */
+
+.about-food-circle {
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 125px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.2);
+
+  animation: aboutFloat 5s ease-in-out infinite;
+}
+
+/* Floating food */
+
+.about-food-item {
+  position: absolute;
+
+  width: 72px;
+  height: 72px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 35px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.18);
+
+  animation: aboutFloatSmall 4s ease-in-out infinite;
+}
+
+.about-food-item.one {
+  top: 10px;
+  right: 35px;
+}
+
+.about-food-item.two {
+  bottom: 25px;
+  left: 35px;
+}
+
+.about-food-item.three {
+  bottom: 35px;
+  right: 25px;
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.about-stats {
+  width: 90%;
+  max-width: 1200px;
+
+  margin: 70px auto 0;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+.about-stat {
+  padding: 28px 20px;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  border: 1px solid #edf0f3;
+
+  box-shadow: 0 8px 25px rgba(20, 30, 40, 0.06);
+}
+
+.about-stat h3 {
+  margin: 0 0 7px;
+
+  color: #ff6336;
+
+  font-size: 32px;
+
+  font-weight: 700;
+}
+
+.about-stat p {
+  margin: 0;
+
+  color: #718096;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   MISSION SECTION
+========================================================= */
+
+.about-mission {
+  padding: 90px 0;
+
+  background: #ffffff;
+}
+
+.about-mission-container {
+  width: 90%;
+  max-width: 1200px;
+
+  margin: auto;
+
+  text-align: center;
+}
+
+.about-mission-container .section-label {
+  color: #ff6336;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.about-mission-container h2 {
+  margin: 12px 0 20px;
+
+  color: #18212b;
+
+  font-size: 42px;
+}
+
+.about-mission-container > p {
+  max-width: 750px;
+
+  margin: 0 auto 45px;
+
+  color: #718096;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+.mission-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+}
+
+.mission-card {
+  padding: 35px 25px;
+
+  border-radius: 20px;
+
+  background: #f8f9fb;
+
+  border: 1px solid #edf0f3;
+
+  transition: 0.3s;
+}
+
+.mission-card:hover {
+  transform: translateY(-6px);
+
+  background: #ffffff;
+
+  box-shadow: 0 15px 35px rgba(20, 30, 40, 0.08);
+}
+
+.mission-card .icon {
+  width: 65px;
+  height: 65px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #fff0e9;
+
+  font-size: 30px;
+}
+
+.mission-card h3 {
+  margin: 0 0 10px;
+
+  font-size: 19px;
+
+  color: #18212b;
+}
+
+.mission-card p {
+  margin: 0;
+
+  color: #718096;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes aboutFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutFloatSmall {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .about-container {
+    width: 92%;
+    padding-top: 100px;
+  }
+
+  .about-card {
+    padding: 50px 40px;
+  }
+
+  .about-title {
+    font-size: 46px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-why-container {
+    grid-template-columns: 1fr;
+
+    text-align: center;
+
+    gap: 40px;
+  }
+
+  .about-why-content {
+    margin: auto;
+  }
+
+  .about-food-visual {
+    min-height: 320px;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mission-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .about-container {
+    width: 94%;
+    padding: 90px 0 50px;
+  }
+
+  .about-card {
+    padding: 35px 22px;
+
+    border-radius: 20px;
+  }
+
+  .about-title {
+    font-size: 36px;
+
+    letter-spacing: -0.8px;
+  }
+
+  .about-description {
+    font-size: 15px;
+
+    line-height: 1.7;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .about-feature {
+    min-height: auto;
+  }
+
+  /* Why section */
+
+  .about-why {
+    padding: 70px 0;
+  }
+
+  .about-why-container {
+    width: 92%;
+  }
+
+  .about-why-content h2 {
+    font-size: 38px;
+  }
+
+  .about-why-content p {
+    font-size: 15px;
+  }
+
+  .about-food-circle {
+    width: 230px;
+    height: 230px;
+
+    font-size: 90px;
+  }
+
+  .about-food-item {
+    width: 58px;
+    height: 58px;
+
+    font-size: 27px;
+  }
+
+  .about-food-item.one {
+    right: 15px;
+  }
+
+  .about-food-item.two {
+    left: 15px;
+  }
+
+  .about-food-item.three {
+    right: 5px;
+  }
+
+  /* Stats */
+
+  .about-stats {
+    width: 92%;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 45px;
+  }
+
+  .about-stat {
+    padding: 22px 10px;
+  }
+
+  .about-stat h3 {
+    font-size: 27px;
+  }
+
+  /* Mission */
+
+  .about-mission {
+    padding: 65px 0;
+  }
+
+  .about-mission-container h2 {
+    font-size: 34px;
+  }
+
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+  .about-title {
+    font-size: 31px;
+  }
+
+  .about-badge {
+    font-size: 12px;
+
+    padding: 8px 14px;
+  }
+
+  .about-card {
+    padding: 30px 18px;
+  }
+
+  .about-why-content h2 {
+    font-size: 32px;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .about-food-circle {
+    width: 200px;
+    height: 200px;
+
+    font-size: 75px;
+  }
+}

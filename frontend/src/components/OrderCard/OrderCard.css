@@ -1,0 +1,376 @@
+.order-card {
+  width: 100%;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px 28px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.06);
+
+  border: 1px solid #f0f0f0;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.10);
+}
+
+/* ================================
+   IMAGE
+================================ */
+
+.order-image-wrapper {
+  width: 125px;
+  height: 125px;
+
+  flex-shrink: 0;
+
+  border-radius: 16px;
+  overflow: hidden;
+
+  background: #f3f3f3;
+}
+
+.order-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+  transition: transform 0.3s ease;
+}
+
+.order-card:hover .order-image {
+  transform: scale(1.05);
+}
+
+/* ================================
+   INFORMATION
+================================ */
+
+.order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ================================
+   TOP
+================================ */
+
+.order-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.order-food {
+  margin: 0 0 7px;
+
+  font-size: 22px;
+  line-height: 1.25;
+
+  font-weight: 700;
+
+  color: #171717;
+}
+
+.order-id {
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #777;
+}
+
+.order-id strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.order-price {
+  flex-shrink: 0;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #111;
+}
+
+/* ================================
+   DETAILS
+================================ */
+
+.order-details {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  margin-top: 16px;
+}
+
+.order-detail {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 14px;
+
+  color: #555;
+
+  min-width: 0;
+}
+
+.detail-icon {
+  font-size: 16px;
+}
+
+.order-detail span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ================================
+   BOTTOM
+================================ */
+
+.order-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 16px;
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 6px 12px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  background: #eefbf1;
+  color: #16803c;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+/* Pending */
+
+.order-status.pending {
+  background: #fff7e6;
+  color: #d88900;
+}
+
+/* Delivered */
+
+.order-status.delivered {
+  background: #eefbf1;
+  color: #16803c;
+}
+
+/* Paid */
+
+.order-status.paid {
+  background: #eef6ff;
+  color: #1976d2;
+}
+
+/* Cancelled */
+
+.order-status.cancelled {
+  background: #fff0f0;
+  color: #d93025;
+}
+
+/* Failed */
+
+.order-status.failed {
+  background: #fff0f0;
+  color: #d93025;
+}
+
+/* ================================
+   PAYMENT METHOD
+================================ */
+
+.payment-method {
+  font-size: 13px;
+
+  color: #777;
+
+  padding-left: 4px;
+}
+
+/* ================================
+   PAYMENT ID
+================================ */
+
+.payment-id {
+  margin: 9px 0 0;
+
+  font-size: 12px;
+
+  color: #999;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.payment-id span {
+  color: #666;
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .order-card {
+    gap: 16px;
+
+    padding: 18px;
+
+    border-radius: 16px;
+  }
+
+  .order-image-wrapper {
+    width: 105px;
+    height: 105px;
+  }
+
+  .order-food {
+    font-size: 19px;
+  }
+
+  .order-price {
+    font-size: 16px;
+  }
+
+  .order-details {
+    gap: 10px 15px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 560px) {
+  .order-card {
+    align-items: flex-start;
+
+    padding: 15px;
+
+    gap: 14px;
+  }
+
+  .order-image-wrapper {
+    width: 85px;
+    height: 85px;
+
+    border-radius: 12px;
+  }
+
+  .order-top {
+    gap: 10px;
+  }
+
+  .order-food {
+    font-size: 17px;
+
+    margin-bottom: 5px;
+  }
+
+  .order-id {
+    font-size: 12px;
+  }
+
+  .order-price {
+    font-size: 15px;
+  }
+
+  .order-details {
+    display: block;
+
+    margin-top: 12px;
+  }
+
+  .order-detail {
+    margin-bottom: 7px;
+
+    font-size: 12px;
+  }
+
+  .order-bottom {
+    margin-top: 10px;
+  }
+
+  .order-status {
+    font-size: 11px;
+
+    padding: 5px 9px;
+  }
+
+  .payment-method {
+    font-size: 11px;
+  }
+
+  .payment-id {
+    font-size: 10px;
+  }
+}
+
+/* ================================
+   VERY SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .order-image-wrapper {
+    width: 70px;
+    height: 70px;
+  }
+
+  .order-food {
+    font-size: 15px;
+  }
+
+  .order-price {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,51 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin: 40px 0;
+}
+
+.pagination button {
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  background: #fff;
+  color: #333;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #ff6b35;
+  color: #fff;
+  border-color: #ff6b35;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination button.pagination-active {
+  background: #ff6b35;
+  color: #fff;
+  border-color: #ff6b35;
+}
+
+@media (max-width: 500px) {
+  .pagination {
+    gap: 5px;
+  }
+
+  .pagination button {
+    width: 35px;
+    height: 35px;
+  }
+}

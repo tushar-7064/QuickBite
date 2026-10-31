@@ -1,0 +1,155 @@
+.restaurant-orders-page {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f6f7fb;
+}
+
+.restaurant-orders-header {
+  margin-bottom: 25px;
+}
+
+.restaurant-orders-header h1 {
+  margin: 0 0 7px;
+  color: #222;
+  font-size: 30px;
+}
+
+.restaurant-orders-header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Search */
+
+.restaurant-orders-search {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.restaurant-orders-search svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.restaurant-orders-search input {
+  width: 100%;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 0 15px 0 42px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+}
+
+.restaurant-orders-search input:focus {
+  border-color: #ff6b35;
+}
+
+/* Table */
+
+.restaurant-orders-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.restaurant-orders-table {
+  overflow-x: auto;
+}
+
+.restaurant-orders-table table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+.restaurant-orders-table th {
+  padding: 15px;
+  background: #fafafa;
+  color: #888;
+  text-align: left;
+  font-size: 10px;
+}
+
+.restaurant-orders-table td {
+  padding: 15px;
+  color: #555;
+  font-size: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Status */
+
+.restaurant-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.restaurant-status.pending {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.restaurant-status.preparing {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.restaurant-status.ready {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.restaurant-status.delivered {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.restaurant-status.cancelled {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Actions */
+
+.restaurant-order-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.restaurant-order-actions button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.view-order {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.accept-order {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.ready-order {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.cancel-order {
+  background: #fee2e2;
+  color: #dc2626;
+}

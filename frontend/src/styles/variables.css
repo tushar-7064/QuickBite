@@ -1,0 +1,45 @@
+:root {
+  --primary: #ff6b35;
+  --primary-dark: #e85b2d;
+  --primary-light: #fff1eb;
+
+  --secondary: #222222;
+  --text: #222222;
+  --text-light: #666666;
+  --text-muted: #999999;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  --background: #f8f9fa;
+  --card-background: #ffffff;
+
+  --border: #e5e5e5;
+
+  --success: #28a745;
+  --success-light: #eaf8ee;
+
+  --danger: #dc3545;
+  --danger-light: #fdebec;
+
+  --warning: #ffc107;
+  --warning-light: #fff8df;
+
+  --info: #17a2b8;
+  --info-light: #e8f8fa;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 35px rgba(0, 0, 0, 0.12);
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --container-width: 1200px;
+
+  --transition: 0.3s ease;
+
+  --font-family: Arial, Helvetica, sans-serif;
+}
