@@ -260,7 +260,7 @@ const AdminReports = () => {
   // ==========================================
 
   const formatCurrency = (value) => {
-    return `â‚¹${Number(value || 0).toLocaleString("en-IN", {
+    return `₹${Number(value || 0).toLocaleString("en-IN", {
       maximumFractionDigits: 0,
     })}`;
   };

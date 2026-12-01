@@ -571,7 +571,7 @@ const FoodDetails = () => {
 
                   <div className="food-menu-bottom">
                     <strong>
-                      â‚¹
+                      ₹
                       {Number(item.price || 0).toLocaleString(
                         "en-IN"
                       )}

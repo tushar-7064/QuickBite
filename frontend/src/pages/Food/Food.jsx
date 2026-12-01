@@ -70,9 +70,9 @@ const Food = () => {
       />
 
       <p>{restaurant.cuisine}</p>
-      <p>â­ {restaurant.rating}</p>
-      <p>ðŸ• {restaurant.time}</p>
-      <p>ðŸ“ {restaurant.location}</p>
+      <p>⭐ {restaurant.rating}</p>
+      <p>🕐 {restaurant.time}</p>
+      <p>📍 {restaurant.location}</p>
 
       <h2>Menu</h2>
 

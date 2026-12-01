@@ -251,8 +251,8 @@ const AdminRestaurants = () => {
 
       alert(
         isEditing
-          ? "Restaurant updated successfully! âœ…"
-          : "Restaurant added successfully! âœ…"
+          ? "Restaurant updated successfully! ✅"
+          : "Restaurant added successfully! ✅"
       );
 
       closeModal();
@@ -286,7 +286,7 @@ const AdminRestaurants = () => {
       }
 
       setRestaurants((prev) => prev.filter((r) => r._id !== id));
-      alert("Restaurant deleted successfully. âœ…");
+      alert("Restaurant deleted successfully. ✅");
     } catch (err) {
       console.error("Delete restaurant error:", err);
       alert(err.message || "Unable to delete restaurant.");
@@ -563,7 +563,7 @@ const AdminRestaurants = () => {
                     {/* PRICE */}
                     <td>
                       <span className="admin-price-cell">
-                        â‚¹{restaurant.price ?? 300}
+                        ₹{restaurant.price ?? 300}
                       </span>
                     </td>
 
@@ -764,7 +764,7 @@ const AdminRestaurants = () => {
 
                 {/* AVG PRICE FOR TWO */}
                 <div className="admin-input-group">
-                  <label>Avg. Price for Two (â‚¹)</label>
+                  <label>Avg. Price for Two (₹)</label>
                   <input
                     type="number"
                     min="0"

@@ -78,7 +78,7 @@ function Orders() {
   }, [fetchOrders]);
 
   const formatPrice = (amount) =>
-    `â‚¹${Number(amount || 0).toLocaleString("en-IN", {
+    `₹${Number(amount || 0).toLocaleString("en-IN", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
@@ -241,7 +241,7 @@ function Orders() {
         {/* EMPTY ORDERS STATE */}
         {orders.length === 0 ? (
           <div className="orders-empty">
-            <div className="orders-empty-icon">ðŸ½ï¸</div>
+            <div className="orders-empty-icon">🍽️</div>
             <h2>No Orders Placed Yet</h2>
             <p>
               Your food journey begins here! Explore our top-rated restaurants
@@ -325,7 +325,7 @@ function Orders() {
                             <span className="order-id-tag">
                               {orderIdDisplay}
                             </span>
-                            <span className="order-meta-dot">â€¢</span>
+                            <span className="order-meta-dot">•</span>
                             <span className="order-date-text">
                               <FaClock className="order-meta-icon" />{" "}
                               {formatDate(order.createdAt || order.orderDate)}
@@ -495,7 +495,7 @@ function Orders() {
                   {/* CARD FOOTER ACTIONS */}
                   <div className="order-card-footer">
                     <div className="order-footer-note">
-                      <span>âœ“ Order verified and prepared by restaurant partner</span>
+                      <span>✓ Order verified and prepared by restaurant partner</span>
                     </div>
 
                     <div className="order-footer-actions">

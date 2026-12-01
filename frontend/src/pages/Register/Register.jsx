@@ -111,7 +111,7 @@ const Register = () => {
       }, 1000);
     } catch (error) {
       console.error(
-        "âŒ Registration error:",
+        "❌ Registration error:",
         error
       );
 
@@ -128,7 +128,7 @@ const Register = () => {
     <div style={styles.page}>
       <div style={styles.card}>
         <div style={styles.logo}>
-          ðŸ” <span>QuickBite</span>
+          🍔 <span>QuickBite</span>
         </div>
 
         <h1 style={styles.title}>

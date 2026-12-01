@@ -178,7 +178,7 @@ const Profile = () => {
 
         {errorMsg && (
           <div className="profile-alert error">
-            <span>âš ï¸ {errorMsg}</span>
+            <span>⚠️ {errorMsg}</span>
           </div>
         )}
 

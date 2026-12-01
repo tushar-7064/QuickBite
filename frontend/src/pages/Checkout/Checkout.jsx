@@ -501,7 +501,7 @@ const Checkout = () => {
         <p>{description}</p>
       </div>
 
-      <span className="payment-arrow">â€º</span>
+      <span className="payment-arrow">›</span>
     </label>
   );
 
@@ -509,7 +509,7 @@ const Checkout = () => {
     return (
       <div className="checkout-empty">
         <div className="checkout-empty-card">
-          <div className="checkout-empty-icon">ðŸ›’</div>
+          <div className="checkout-empty-icon">🛒</div>
           <h1>Your Cart is Empty</h1>
           <p>
             Add some delicious food to your cart before proceeding to
@@ -535,7 +535,7 @@ const Checkout = () => {
             className="checkout-back-button"
             onClick={() => navigate("/cart")}
           >
-            â† Back to Cart
+            ← Back to Cart
           </button>
 
           <div>
@@ -547,7 +547,7 @@ const Checkout = () => {
             </p>
           </div>
 
-          <div className="checkout-security">ðŸ”’ Secure Checkout</div>
+          <div className="checkout-security">🔒 Secure Checkout</div>
         </div>
       </div>
 
@@ -611,10 +611,10 @@ const Checkout = () => {
                       />
                       <span>
                         {type === "Home"
-                          ? "ðŸ "
+                          ? "🏠"
                           : type === "Office"
-                            ? "ðŸ¢"
-                            : "ðŸ“"}
+                            ? "🏢"
+                            : "📍"}
                       </span>
                       {type}
                     </label>
@@ -668,41 +668,41 @@ const Checkout = () => {
                 <h2>Choose Payment Method</h2>
                 <p>Select your preferred payment option.</p>
               </div>
-              <div className="payment-secure-badge">ðŸ”’ Secure</div>
+              <div className="payment-secure-badge">🔒 Secure</div>
             </div>
 
             <div className="payment-methods">
               <PaymentOption
                 value="upi"
-                icon="ðŸ“±"
+                icon="📱"
                 title="UPI"
                 description="Google Pay, PhonePe, Paytm or any UPI app"
               />
 
               <PaymentOption
                 value="qr"
-                icon="â–£"
+                icon="▣"
                 title="QR Code"
                 description="Separate QR payment integration required"
               />
 
               <PaymentOption
                 value="credit-card"
-                icon="ðŸ’³"
+                icon="💳"
                 title="Credit Card"
                 description="Visa, Mastercard, RuPay and other cards"
               />
 
               <PaymentOption
                 value="debit-card"
-                icon="ðŸ’³"
+                icon="💳"
                 title="Debit Card"
                 description="Pay using your debit card"
               />
 
               <PaymentOption
                 value="netbanking"
-                icon="ðŸ¦"
+                icon="🏦"
                 title="Net Banking"
                 description="Pay from your bank account"
               />
@@ -736,7 +736,7 @@ const Checkout = () => {
 
               <PaymentOption
                 value="wallet"
-                icon="ðŸ‘›"
+                icon="👛"
                 title="Wallet"
                 description="Pay using your preferred digital wallet"
               />
@@ -750,7 +750,7 @@ const Checkout = () => {
 
               <PaymentOption
                 value="gift-card"
-                icon="ðŸŽ"
+                icon="🎁"
                 title="Gift Card / E-Voucher"
                 description="Gift card redemption is not integrated yet"
               />
@@ -826,7 +826,7 @@ const Checkout = () => {
                   </div>
 
                   <strong>
-                    â‚¹
+                    ₹
                     {(
                       Number(item.price || 0) *
                       Number(item.quantity || 1)
@@ -839,7 +839,7 @@ const Checkout = () => {
             <div className="summary-calculation">
               <div>
                 <span>Item Total</span>
-                <strong>â‚¹{Number(subtotal || 0).toFixed(2)}</strong>
+                <strong>₹{Number(subtotal || 0).toFixed(2)}</strong>
               </div>
 
               <div>
@@ -847,18 +847,18 @@ const Checkout = () => {
                 <strong>
                   {Number(deliveryFee || 0) === 0
                     ? "FREE"
-                    : `â‚¹${Number(deliveryFee).toFixed(2)}`}
+                    : `₹${Number(deliveryFee).toFixed(2)}`}
                 </strong>
               </div>
 
               <div>
                 <span>Taxes & Charges</span>
-                <strong>â‚¹{taxes.toFixed(2)}</strong>
+                <strong>₹{taxes.toFixed(2)}</strong>
               </div>
 
               <div className="summary-total">
                 <span>To Pay</span>
-                <strong>â‚¹{grandTotal.toFixed(2)}</strong>
+                <strong>₹{grandTotal.toFixed(2)}</strong>
               </div>
             </div>
 
@@ -868,7 +868,7 @@ const Checkout = () => {
             </div>
 
             <div className="secure-checkout-note">
-              <span>ðŸ”’</span>
+              <span>🔒</span>
               <div>
                 <strong>Safe & Secure Payment</strong>
                 <p>Your payment is processed through Razorpay checkout.</p>
@@ -880,10 +880,10 @@ const Checkout = () => {
               className="place-order-button"
               disabled={isPaying}
             >
-              <span>{isPaying ? "â³" : "ðŸ”’"}</span>
+              <span>{isPaying ? "⏳" : "🔒"}</span>
               {isPaying
                 ? "Processing..."
-                : `Pay â‚¹${grandTotal.toFixed(2)}`}
+                : `Pay ₹${grandTotal.toFixed(2)}`}
             </button>
           </div>
         </aside>
@@ -946,7 +946,7 @@ const Checkout = () => {
               <div className="payment-summary-row">
                 <span>Total Amount Paid</span>
                 <strong className="summary-price">
-                  â‚¹
+                  ₹
                   {Number(paymentSuccessPopup.amount || 0).toLocaleString(
                     "en-IN",
                     {

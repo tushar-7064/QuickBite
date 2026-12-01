@@ -43,8 +43,8 @@ const Login = () => {
     try {
       setLoading(true);
 
-      console.log("ðŸ” Login request started");
-      console.log("ðŸ“¡ API:", `${API_URL}/api/auth/login`);
+      console.log("🔐 Login request started");
+      console.log("📡 API:", `${API_URL}/api/auth/login`);
 
       const response = await fetch(
         `${API_URL}/api/auth/login`,
@@ -69,7 +69,7 @@ const Login = () => {
       const responseText = await response.text();
 
       console.log(
-        "ðŸ“¥ Backend status:",
+        "📥 Backend status:",
         response.status
       );
 
@@ -79,7 +79,7 @@ const Login = () => {
         data = JSON.parse(responseText);
       } catch (parseError) {
         console.error(
-          "âŒ Backend returned non-JSON response:"
+          "❌ Backend returned non-JSON response:"
         );
 
         console.error(responseText);
@@ -125,8 +125,8 @@ const Login = () => {
         if (setUser) setUser(data.user);
       }
 
-      console.log("âœ… Login successful");
-      console.log("ðŸ‘¤ User:", data.user);
+      console.log("✅ Login successful");
+      console.log("👤 User:", data.user);
 
       setSuccess(
         isAdmin
@@ -150,7 +150,7 @@ const Login = () => {
 
     } catch (error) {
       console.error(
-        "âŒ Login error:",
+        "❌ Login error:",
         error
       );
 
@@ -170,7 +170,7 @@ const Login = () => {
         {/* LOGO */}
 
         <div style={styles.logo}>
-          ðŸ” <span>QuickBite</span>
+          🍔 <span>QuickBite</span>
         </div>
 
         {/* TITLE */}

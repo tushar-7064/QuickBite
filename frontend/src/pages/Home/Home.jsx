@@ -79,7 +79,7 @@ const Home = () => {
 
   const exploreItems = [
     {
-      icon: "ðŸ½ï¸",
+      icon: "🍽️",
       title: "OUR MENU",
       description:
         "Explore delicious meals from your favorite restaurants.",
@@ -87,7 +87,7 @@ const Home = () => {
       action: () => navigate("/menu"),
     },
     {
-      icon: "ðŸ“",
+      icon: "📍",
       title: "NEARBY RESTAURANTS",
       description:
         "Discover the best restaurants and food outlets near you.",
@@ -95,7 +95,7 @@ const Home = () => {
       action: () => navigate("/restaurants"),
     },
     {
-      icon: "ðŸŽ‚",
+      icon: "🎂",
       title: "BIRTHDAY PARTY",
       description:
         "Make your special day memorable with delicious food.",
@@ -103,7 +103,7 @@ const Home = () => {
       action: handleBirthdayParty,
     },
     {
-      icon: "ðŸ”",
+      icon: "🍔",
       title: "CATERING",
       description:
         "Perfect food catering for parties, weddings and events.",
@@ -127,8 +127,8 @@ const Home = () => {
           <div className="hero-content">
 
             <div className="hero-badge">
-              <span>ðŸ”¥</span>
-              FAST â€¢ FRESH â€¢ DELICIOUS
+              <span>🔥</span>
+              FAST • FRESH • DELICIOUS
             </div>
 
             <h1>
@@ -167,7 +167,7 @@ const Home = () => {
 
               <div className="hero-feature">
                 <div className="feature-icon">
-                  âš¡
+                  ⚡
                 </div>
                 <div>
                   <strong>Fast Delivery</strong>
@@ -177,7 +177,7 @@ const Home = () => {
 
               <div className="hero-feature">
                 <div className="feature-icon">
-                  ðŸ´
+                  🍴
                 </div>
                 <div>
                   <strong>Fresh Food</strong>
@@ -187,7 +187,7 @@ const Home = () => {
 
               <div className="hero-feature">
                 <div className="feature-icon">
-                  â­
+                  ⭐
                 </div>
                 <div>
                   <strong>Top Rated</strong>
@@ -206,34 +206,34 @@ const Home = () => {
             <div className="hero-glow"></div>
 
             <div className="hero-main-food">
-              ðŸ”
+              🍔
             </div>
 
             <div className="floating-food food-one">
-              ðŸ•
+              🍕
             </div>
 
             <div className="floating-food food-two">
-              ðŸŸ
+              🍟
             </div>
 
             <div className="floating-food food-three">
-              ðŸ¥¤
+              🥤
             </div>
 
             <div className="delivery-badge">
               <div className="delivery-icon">
-                ðŸ›µ
+                🛵
               </div>
 
               <div>
                 <strong>Fast Delivery</strong>
-                <span>20â€“30 min</span>
+                <span>20–30 min</span>
               </div>
             </div>
 
             <div className="rating-badge">
-              <span>â­</span>
+              <span>⭐</span>
               <div>
                 <strong>4.9/5</strong>
                 <small>Customer Rating</small>
@@ -253,7 +253,7 @@ const Home = () => {
         <div className="stats-container">
 
           <div className="stat-item">
-            <div className="stat-icon">ðŸ´</div>
+            <div className="stat-icon">🍴</div>
             <div>
               <strong>500+</strong>
               <span>Restaurants</span>
@@ -261,7 +261,7 @@ const Home = () => {
           </div>
 
           <div className="stat-item">
-            <div className="stat-icon">ðŸ‘¨â€ðŸ³</div>
+            <div className="stat-icon">👨‍🍳</div>
             <div>
               <strong>1000+</strong>
               <span>Food Items</span>
@@ -269,7 +269,7 @@ const Home = () => {
           </div>
 
           <div className="stat-item">
-            <div className="stat-icon">ðŸš´</div>
+            <div className="stat-icon">🚴</div>
             <div>
               <strong>30 Min</strong>
               <span>Fast Delivery</span>
@@ -277,7 +277,7 @@ const Home = () => {
           </div>
 
           <div className="stat-item">
-            <div className="stat-icon">â­</div>
+            <div className="stat-icon">⭐</div>
             <div>
               <strong>4.9/5</strong>
               <span>Customer Rating</span>
@@ -420,7 +420,7 @@ const Home = () => {
                     </div>
 
                     <div className="restaurant-status">
-                      â— {restaurant.status || "Active"}
+                      ● {restaurant.status || "Active"}
                     </div>
 
                   </div>
@@ -451,7 +451,7 @@ const Home = () => {
 
                       {restaurant.subcategory && (
                         <>
-                          <span className="dot">â€¢</span>
+                          <span className="dot">•</span>
 
                           <span>
                             {restaurant.subcategory}
@@ -507,7 +507,7 @@ const Home = () => {
 
             <div className="restaurant-empty">
 
-              <div>ðŸ½ï¸</div>
+              <div>🍽️</div>
 
               <h3>No restaurants available</h3>
 
@@ -566,19 +566,19 @@ const Home = () => {
           <div className="cta-visual">
 
             <div className="cta-circle">
-              ðŸ•
+              🍕
             </div>
 
             <div className="cta-small cta-small-one">
-              ðŸ”
+              🍔
             </div>
 
             <div className="cta-small cta-small-two">
-              ðŸŸ
+              🍟
             </div>
 
             <div className="cta-small cta-small-three">
-              ðŸ¥¤
+              🥤
             </div>
 
           </div>

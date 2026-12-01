@@ -92,7 +92,7 @@ const AdminLogin = () => {
       <div className="admin-login-card">
 
         <div className="admin-login-logo">
-          <div className="admin-logo-icon">ðŸ”</div>
+          <div className="admin-logo-icon">🍔</div>
 
           <div>
             <h1>QuickBite</h1>
@@ -164,7 +164,7 @@ const AdminLogin = () => {
           className="back-to-website"
           onClick={() => navigate("/")}
         >
-          â† Back to QuickBite
+          ← Back to QuickBite
         </button>
 
         <div className="admin-login-footer">

@@ -842,7 +842,7 @@ const Menu = () => {
 
                       {food.category &&
                         food.subcategory && (
-                          <b>â€¢</b>
+                          <b>•</b>
                         )}
 
                       {food.subcategory && (
@@ -869,7 +869,7 @@ const Menu = () => {
                   <div className="menu-food-bottom">
 
                     <div className="menu-price">
-                      â‚¹
+                      ₹
                       {Number(
                         food.price || 0
                       ).toFixed(0)}

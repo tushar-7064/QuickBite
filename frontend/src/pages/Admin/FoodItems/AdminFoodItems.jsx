@@ -15,7 +15,7 @@ import "../Foods/AdminFoods.css";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 // =====================================================
-// CATEGORY â†’ SUBCATEGORY
+// CATEGORY → SUBCATEGORY
 // =====================================================
 
 const CATEGORY_MAP = {
@@ -1168,7 +1168,7 @@ const AdminFoodItems = () => {
 
                         <strong className="admin-food-price">
 
-                          â‚¹
+                          ₹
                           {Number(
                             food.price || 0
                           ).toLocaleString(

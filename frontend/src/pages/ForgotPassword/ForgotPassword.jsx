@@ -218,7 +218,7 @@ const ForgotPassword = () => {
       <div className="forgot-password-card">
         {/* LOGO */}
         <Link to="/" className="forgot-logo">
-          ðŸ” <span>QuickBite</span>
+          🍔 <span>QuickBite</span>
         </Link>
 
         {/* STEP PROGRESS INDICATOR */}
@@ -262,14 +262,14 @@ const ForgotPassword = () => {
         {/* ERROR ALERT */}
         {error && (
           <div className="forgot-alert error">
-            <span>âš ï¸ {error}</span>
+            <span>⚠️ {error}</span>
           </div>
         )}
 
         {/* SUCCESS ALERT */}
         {success && step < 4 && (
           <div className="forgot-alert success">
-            <span>âœ… {success}</span>
+            <span>✅ {success}</span>
           </div>
         )}
 
@@ -363,7 +363,7 @@ const ForgotPassword = () => {
 
               <div className="otp-helpers">
                 <div className="otp-timer">
-                  <span>â± Valid for 10 minutes</span>
+                  <span>⏱ Valid for 10 minutes</span>
                 </div>
 
                 <button

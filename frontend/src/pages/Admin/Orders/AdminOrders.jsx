@@ -117,7 +117,7 @@ const AdminOrders = () => {
   // FORMAT DATE
   // =========================================================
   const formatDate = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString("en-IN", {
       day: "2-digit",
@@ -632,7 +632,7 @@ const AdminOrders = () => {
                           {order.items
                             ?.slice(0, 2)
                             .map((item) => item.name)
-                            .join(", ") || "â€”"}
+                            .join(", ") || "—"}
 
                           {order.items?.length > 2
                             ? "..."
@@ -817,7 +817,7 @@ const AdminOrders = () => {
                     <span>Name</span>
                     <strong>
                       {selectedOrder.customer?.name ||
-                        "â€”"}
+                        "—"}
                     </strong>
                   </div>
 
@@ -825,7 +825,7 @@ const AdminOrders = () => {
                     <span>Phone</span>
                     <strong>
                       {selectedOrder.customer?.phone ||
-                        "â€”"}
+                        "—"}
                     </strong>
                   </div>
 
@@ -833,7 +833,7 @@ const AdminOrders = () => {
                     <span>Email</span>
                     <strong>
                       {selectedOrder.customer?.email ||
-                        "â€”"}
+                        "—"}
                     </strong>
                   </div>
 

@@ -186,25 +186,25 @@ const AdminDashboard = () => {
       {
         name: "Masala Dosa",
         orders: 18,
-        revenue: "â‚¹2,700",
+        revenue: "₹2,700",
         image: "/masala_dosa.jpg",
       },
       {
         name: "Classic Cheese Burger",
         orders: 14,
-        revenue: "â‚¹2,086",
+        revenue: "₹2,086",
         image: "/burger.png",
       },
       {
         name: "Chicken Momos",
         orders: 12,
-        revenue: "â‚¹2,880",
+        revenue: "₹2,880",
         image: "/chinese.png",
       },
       {
         name: "Rava Dosa",
         orders: 10,
-        revenue: "â‚¹1,700",
+        revenue: "₹1,700",
         image: "/south.png",
       },
     ];
