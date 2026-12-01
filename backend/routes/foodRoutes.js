@@ -4,20 +4,62 @@ const mongoose = require("mongoose");
 const FoodItem = require("../models/FoodItem");
 const Restaurant = require("../models/Restaurant");
 
+const authMiddleware = require("../middleware/authMiddleware");
+const adminMiddleware = require("../middleware/adminMiddleware");
+
 const router = express.Router();
 
 // =====================================================
-// POPULATE FIELDS
+// COMMON HELPERS
 // =====================================================
 
 const RESTAURANT_FIELDS =
   "name category subcategory cuisine location";
 
+const ALLOWED_FOOD_FIELDS = [
+  "restaurant",
+  "name",
+  "image",
+  "description",
+  "category",
+  "subcategory",
+  "price",
+  "rating",
+  "isVeg",
+  "status",
+  "isAvailable",
+];
+
+const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const parseBoolean = (value) => {
+  if (typeof value === "boolean") return value;
+  if (value === "true" || value === 1 || value === "1") {
+    return true;
+  }
+  if (value === "false" || value === 0 || value === "0") {
+    return false;
+  }
+  return null;
+};
+
+const getAllowedFields = (body) => {
+  const data = {};
+
+  for (const field of ALLOWED_FOOD_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(body, field)) {
+      data[field] = body[field];
+    }
+  }
+
+  return data;
+};
+
 // =====================================================
 // GET ALL FOOD ITEMS
 // GET /api/food
-//
-// AdminFoodItems.jsx ke liye
+// Public API
 // =====================================================
 
 router.get("/", async (req, res) => {
@@ -31,48 +73,32 @@ router.get("/", async (req, res) => {
       })
       .lean();
 
-    // -------------------------------------------------
-    // Mark orphan restaurant references
-    // -------------------------------------------------
-
     const formattedFoodItems = foodItems.map((food) => ({
       ...food,
-
       restaurant: food.restaurant || null,
-
-      restaurantName:
-        food.restaurant?.name || null,
-
-      restaurantCategory:
-        food.restaurant?.category || null,
-
-      restaurantSubcategory:
-        food.restaurant?.subcategory || null,
-
-      restaurantExists:
-        Boolean(food.restaurant),
-
+      restaurantName: food.restaurant?.name || null,
+      restaurantCategory: food.restaurant?.category || null,
+      restaurantSubcategory: food.restaurant?.subcategory || null,
+      restaurantExists: Boolean(food.restaurant),
       category: food.category || "",
-
-      subcategory:
-        food.subcategory || "",
+      subcategory: food.subcategory || "",
     }));
 
-    res.status(200).json(formattedFoodItems);
+    return res.status(200).json(formattedFoodItems);
   } catch (error) {
     console.error("GET food error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Failed to fetch food items",
-      error: error.message,
     });
   }
 });
 
 // =====================================================
-// GET ALL AVAILABLE FOOD ITEMS FOR CUSTOMER
+// GET AVAILABLE FOOD ITEMS
 // GET /api/food/available
+// Public API
 // =====================================================
 
 router.get("/available", async (req, res) => {
@@ -88,14 +114,13 @@ router.get("/available", async (req, res) => {
         createdAt: -1,
       });
 
-    res.status(200).json(foodItems);
+    return res.status(200).json(foodItems);
   } catch (error) {
     console.error("GET available food error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Failed to fetch available food items",
-      error: error.message,
     });
   }
 });
@@ -103,128 +128,110 @@ router.get("/available", async (req, res) => {
 // =====================================================
 // GET FOOD BY RESTAURANT
 // GET /api/food/restaurant/:restaurantId
+// Public API
 // =====================================================
 
-router.get(
-  "/restaurant/:restaurantId",
-  async (req, res) => {
-    try {
-      const { restaurantId } = req.params;
+router.get("/restaurant/:restaurantId", async (req, res) => {
+  try {
+    const { restaurantId } = req.params;
 
-      if (!mongoose.Types.ObjectId.isValid(restaurantId)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid restaurant ID",
-        });
-      }
-
-      const restaurantExists =
-        await Restaurant.exists({
-          _id: restaurantId,
-        });
-
-      if (!restaurantExists) {
-        return res.status(404).json({
-          success: false,
-          message: "Restaurant not found",
-        });
-      }
-
-      const foodItems = await FoodItem.find({
-        restaurant: restaurantId,
-        isAvailable: true,
-        status: "Available",
-      })
-        .populate("restaurant", RESTAURANT_FIELDS)
-        .sort({
-          category: 1,
-          subcategory: 1,
-          createdAt: -1,
-        });
-
-      res.status(200).json(foodItems);
-    } catch (error) {
-      console.error(
-        "GET restaurant food error:",
-        error
-      );
-
-      res.status(500).json({
+    if (!mongoose.Types.ObjectId.isValid(restaurantId)) {
+      return res.status(400).json({
         success: false,
-        message: "Failed to fetch restaurant food",
-        error: error.message,
+        message: "Invalid restaurant ID",
       });
     }
+
+    const restaurantExists = await Restaurant.exists({
+      _id: restaurantId,
+    });
+
+    if (!restaurantExists) {
+      return res.status(404).json({
+        success: false,
+        message: "Restaurant not found",
+      });
+    }
+
+    const foodItems = await FoodItem.find({
+      restaurant: restaurantId,
+      isAvailable: true,
+      status: "Available",
+    })
+      .populate("restaurant", RESTAURANT_FIELDS)
+      .sort({
+        category: 1,
+        subcategory: 1,
+        createdAt: -1,
+      });
+
+    return res.status(200).json(foodItems);
+  } catch (error) {
+    console.error("GET restaurant food error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch restaurant food",
+    });
   }
-);
+});
 
 // =====================================================
 // GET FOOD BY CATEGORY
 // GET /api/food/category/:category
+// Public API
 // =====================================================
 
-router.get(
-  "/category/:category",
-  async (req, res) => {
-    try {
-      const category = req.params.category.trim();
+router.get("/category/:category", async (req, res) => {
+  try {
+    const category = req.params.category.trim();
 
-      const foodItems = await FoodItem.find({
-        category: {
-          $regex: `^${category}$`,
-          $options: "i",
-        },
-
-        isAvailable: true,
-        status: "Available",
-      })
-        .populate("restaurant", RESTAURANT_FIELDS)
-        .sort({
-          subcategory: 1,
-          createdAt: -1,
-        });
-
-      res.status(200).json(foodItems);
-    } catch (error) {
-      console.error(
-        "GET category food error:",
-        error
-      );
-
-      res.status(500).json({
-        success: false,
-        message: "Failed to fetch category food",
-        error: error.message,
+    const foodItems = await FoodItem.find({
+      category: {
+        $regex: `^${escapeRegex(category)}$`,
+        $options: "i",
+      },
+      isAvailable: true,
+      status: "Available",
+    })
+      .populate("restaurant", RESTAURANT_FIELDS)
+      .sort({
+        subcategory: 1,
+        createdAt: -1,
       });
-    }
+
+    return res.status(200).json(foodItems);
+  } catch (error) {
+    console.error("GET category food error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch category food",
+    });
   }
-);
+});
 
 // =====================================================
 // GET FOOD BY CATEGORY + SUBCATEGORY
 // GET /api/food/category/:category/:subcategory
+// Public API
 // =====================================================
 
 router.get(
   "/category/:category/:subcategory",
   async (req, res) => {
     try {
-      const {
-        category,
-        subcategory,
-      } = req.params;
+      const { category, subcategory } = req.params;
 
       const foodItems = await FoodItem.find({
         category: {
-          $regex: `^${category.trim()}$`,
+          $regex: `^${escapeRegex(category.trim())}$`,
           $options: "i",
         },
-
         subcategory: {
-          $regex: `^${subcategory.trim()}$`,
+          $regex: `^${escapeRegex(subcategory.trim())}$`,
           $options: "i",
         },
-
         isAvailable: true,
         status: "Available",
       })
@@ -233,18 +240,13 @@ router.get(
           createdAt: -1,
         });
 
-      res.status(200).json(foodItems);
+      return res.status(200).json(foodItems);
     } catch (error) {
-      console.error(
-        "GET category/subcategory food error:",
-        error
-      );
+      console.error("GET category/subcategory food error:", error);
 
-      res.status(500).json({
+      return res.status(500).json({
         success: false,
-        message:
-          "Failed to fetch category and subcategory food",
-        error: error.message,
+        message: "Failed to fetch category and subcategory food",
       });
     }
   }
@@ -253,6 +255,7 @@ router.get(
 // =====================================================
 // GET SINGLE FOOD ITEM
 // GET /api/food/:id
+// Public API
 // =====================================================
 
 router.get("/:id", async (req, res) => {
@@ -266,12 +269,10 @@ router.get("/:id", async (req, res) => {
       });
     }
 
-    const foodItem =
-      await FoodItem.findById(id)
-        .populate(
-          "restaurant",
-          RESTAURANT_FIELDS
-        );
+    const foodItem = await FoodItem.findById(id).populate(
+      "restaurant",
+      RESTAURANT_FIELDS
+    );
 
     if (!foodItem) {
       return res.status(404).json({
@@ -280,17 +281,13 @@ router.get("/:id", async (req, res) => {
       });
     }
 
-    res.status(200).json(foodItem);
+    return res.status(200).json(foodItem);
   } catch (error) {
-    console.error(
-      "GET food item error:",
-      error
-    );
+    console.error("GET food item error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Failed to fetch food item",
-      error: error.message,
     });
   }
 });
@@ -298,9 +295,10 @@ router.get("/:id", async (req, res) => {
 // =====================================================
 // CREATE FOOD ITEM
 // POST /api/food
+// ADMIN ONLY
 // =====================================================
 
-router.post("/", async (req, res) => {
+router.post("/", authMiddleware, adminMiddleware, async (req, res) => {
   try {
     const {
       restaurant,
@@ -314,11 +312,7 @@ router.post("/", async (req, res) => {
       isVeg,
       status,
       isAvailable,
-    } = req.body;
-
-    // -------------------------------------------------
-    // RESTAURANT VALIDATION
-    // -------------------------------------------------
+    } = getAllowedFields(req.body);
 
     if (!restaurant) {
       return res.status(400).json({
@@ -334,60 +328,46 @@ router.post("/", async (req, res) => {
       });
     }
 
-    const restaurantExists =
-      await Restaurant.exists({
-        _id: restaurant,
-      });
+    const restaurantExists = await Restaurant.exists({
+      _id: restaurant,
+    });
 
     if (!restaurantExists) {
       return res.status(404).json({
         success: false,
-        message:
-          "Selected restaurant does not exist",
+        message: "Selected restaurant does not exist",
       });
     }
 
-    // -------------------------------------------------
-    // NAME
-    // -------------------------------------------------
-
-    if (!name || !name.trim()) {
+    if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({
         success: false,
         message: "Food name is required",
       });
     }
 
-    // -------------------------------------------------
-    // CATEGORY
-    // -------------------------------------------------
-
-    if (!category || !category.trim()) {
+    if (typeof category !== "string" || !category.trim()) {
       return res.status(400).json({
         success: false,
         message: "Category is required",
       });
     }
 
-    // -------------------------------------------------
-    // SUBCATEGORY
-    // -------------------------------------------------
-
-    if (!subcategory || !subcategory.trim()) {
+    if (typeof subcategory !== "string" || !subcategory.trim()) {
       return res.status(400).json({
         success: false,
         message: "Subcategory is required",
       });
     }
 
-    // -------------------------------------------------
-    // PRICE
-    // -------------------------------------------------
+    const foodPrice = Number(price);
 
     if (
       price === undefined ||
       price === null ||
-      Number(price) < 0
+      price === "" ||
+      !Number.isFinite(foodPrice) ||
+      foodPrice < 0
     ) {
       return res.status(400).json({
         success: false,
@@ -395,98 +375,66 @@ router.post("/", async (req, res) => {
       });
     }
 
-    // -------------------------------------------------
-    // RATING VALIDATION
-    // -------------------------------------------------
-
     const foodRating =
-      rating === undefined ||
-      rating === null ||
-      rating === ""
+      rating === undefined || rating === null || rating === ""
         ? 0
         : Number(rating);
 
     if (
-      Number.isNaN(foodRating) ||
+      !Number.isFinite(foodRating) ||
       foodRating < 0 ||
       foodRating > 5
     ) {
       return res.status(400).json({
         success: false,
-        message:
-          "Rating must be between 0 and 5",
+        message: "Rating must be between 0 and 5",
       });
     }
 
-    // -------------------------------------------------
-    // CREATE
-    // -------------------------------------------------
+    const vegValue =
+      isVeg === undefined ? false : parseBoolean(isVeg);
 
-    const foodItem =
-      await FoodItem.create({
-        restaurant,
+    const availabilityValue =
+      isAvailable === undefined ? true : parseBoolean(isAvailable);
 
-        name: name.trim(),
-
-        image: image
-          ? image.trim()
-          : "",
-
-        description: description
-          ? description.trim()
-          : "",
-
-        category: category.trim(),
-
-        subcategory:
-          subcategory.trim(),
-
-        price: Number(price),
-
-        rating: foodRating,
-
-        isVeg:
-          isVeg !== undefined
-            ? Boolean(isVeg)
-            : false,
-
-        status:
-          status || "Available",
-
-        isAvailable:
-          isAvailable !== undefined
-            ? Boolean(isAvailable)
-            : true,
+    if (vegValue === null || availabilityValue === null) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid food availability or veg value",
       });
+    }
 
-    // -------------------------------------------------
-    // POPULATE RESPONSE
-    // -------------------------------------------------
+    const foodItem = await FoodItem.create({
+      restaurant,
+      name: name.trim(),
+      image: typeof image === "string" ? image.trim() : "",
+      description:
+        typeof description === "string" ? description.trim() : "",
+      category: category.trim(),
+      subcategory: subcategory.trim(),
+      price: foodPrice,
+      rating: foodRating,
+      isVeg: vegValue,
+      status: status || "Available",
+      isAvailable: availabilityValue,
+    });
 
-    const populatedFood =
-      await FoodItem.findById(
-        foodItem._id
-      ).populate(
-        "restaurant",
-        RESTAURANT_FIELDS
-      );
+    const populatedFood = await FoodItem.findById(foodItem._id).populate(
+      "restaurant",
+      RESTAURANT_FIELDS
+    );
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
-      message:
-        "Food item created successfully",
+      message: "Food item created successfully",
       foodItem: populatedFood,
     });
   } catch (error) {
-    console.error(
-      "CREATE food error:",
-      error
-    );
+    console.error("CREATE food error:", error);
 
-    res.status(400).json({
+    return res.status(400).json({
       success: false,
-      message:
-        "Failed to create food item",
+      message: "Failed to create food item",
       error: error.message,
     });
   }
@@ -495,9 +443,10 @@ router.post("/", async (req, res) => {
 // =====================================================
 // UPDATE FOOD ITEM
 // PUT /api/food/:id
+// ADMIN ONLY
 // =====================================================
 
-router.put("/:id", async (req, res) => {
+router.put("/:id", authMiddleware, adminMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -508,169 +457,141 @@ router.put("/:id", async (req, res) => {
       });
     }
 
-    const updateData = {
-      ...req.body,
-    };
+    const updateData = getAllowedFields(req.body);
 
-    // -------------------------------------------------
-    // CLEAN STRINGS
-    // -------------------------------------------------
-
-    if (typeof updateData.name === "string") {
-      updateData.name =
-        updateData.name.trim();
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "No valid fields provided for update",
+      });
     }
 
-    if (
-      typeof updateData.category === "string"
-    ) {
-      updateData.category =
-        updateData.category.trim();
-    }
+    // Clean and validate string fields.
+    const stringFields = [
+      "name",
+      "image",
+      "description",
+      "category",
+      "subcategory",
+      "status",
+    ];
 
-    if (
-      typeof updateData.subcategory ===
-      "string"
-    ) {
-      updateData.subcategory =
-        updateData.subcategory.trim();
-    }
+    for (const field of stringFields) {
+      if (updateData[field] !== undefined) {
+        if (typeof updateData[field] !== "string") {
+          return res.status(400).json({
+            success: false,
+            message: `Invalid ${field}`,
+          });
+        }
 
-    if (
-      typeof updateData.description ===
-      "string"
-    ) {
-      updateData.description =
-        updateData.description.trim();
-    }
-
-    if (
-      typeof updateData.image === "string"
-    ) {
-      updateData.image =
-        updateData.image.trim();
-    }
-
-    // -------------------------------------------------
-    // RESTAURANT VALIDATION
-    // -------------------------------------------------
-
-    if (updateData.restaurant) {
-      if (
-        !mongoose.Types.ObjectId.isValid(
-          updateData.restaurant
-        )
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid restaurant ID",
-        });
-      }
-
-      const restaurantExists =
-        await Restaurant.exists({
-          _id: updateData.restaurant,
-        });
-
-      if (!restaurantExists) {
-        return res.status(404).json({
-          success: false,
-          message:
-            "Selected restaurant does not exist",
-        });
+        updateData[field] = updateData[field].trim();
       }
     }
 
-    // -------------------------------------------------
-    // CATEGORY VALIDATION
-    // -------------------------------------------------
+    if (updateData.name !== undefined && !updateData.name) {
+      return res.status(400).json({
+        success: false,
+        message: "Food name cannot be empty",
+      });
+    }
 
-    if (
-      updateData.category !== undefined &&
-      !updateData.category
-    ) {
+    if (updateData.category !== undefined && !updateData.category) {
       return res.status(400).json({
         success: false,
         message: "Category cannot be empty",
       });
     }
 
-    // -------------------------------------------------
-    // SUBCATEGORY VALIDATION
-    // -------------------------------------------------
-
-    if (
-      updateData.subcategory !== undefined &&
-      !updateData.subcategory
-    ) {
+    if (updateData.subcategory !== undefined && !updateData.subcategory) {
       return res.status(400).json({
         success: false,
-        message:
-          "Subcategory cannot be empty",
+        message: "Subcategory cannot be empty",
       });
     }
 
-    // -------------------------------------------------
-    // RATING VALIDATION
-    // -------------------------------------------------
-
-    if (updateData.rating !== undefined) {
-      const updateRating =
-        Number(updateData.rating);
-
-      if (
-        Number.isNaN(updateRating) ||
-        updateRating < 0 ||
-        updateRating > 5
-      ) {
+    // Validate restaurant if it is being changed.
+    if (updateData.restaurant !== undefined) {
+      if (!mongoose.Types.ObjectId.isValid(updateData.restaurant)) {
         return res.status(400).json({
           success: false,
-          message:
-            "Rating must be between 0 and 5",
+          message: "Invalid restaurant ID",
         });
       }
 
-      updateData.rating = updateRating;
+      const restaurantExists = await Restaurant.exists({
+        _id: updateData.restaurant,
+      });
+
+      if (!restaurantExists) {
+        return res.status(404).json({
+          success: false,
+          message: "Selected restaurant does not exist",
+        });
+      }
     }
 
-    // -------------------------------------------------
-    // PRICE
-    // -------------------------------------------------
-
+    // Validate price.
     if (updateData.price !== undefined) {
-      const updatePrice =
-        Number(updateData.price);
+      const updatePrice = Number(updateData.price);
 
       if (
-        Number.isNaN(updatePrice) ||
+        updateData.price === "" ||
+        !Number.isFinite(updatePrice) ||
         updatePrice < 0
       ) {
         return res.status(400).json({
           success: false,
-          message:
-            "Price must be a valid number",
+          message: "Price must be a valid non-negative number",
         });
       }
 
       updateData.price = updatePrice;
     }
 
-    // -------------------------------------------------
-    // UPDATE
-    // -------------------------------------------------
+    // Validate rating.
+    if (updateData.rating !== undefined) {
+      const updateRating = Number(updateData.rating);
 
-    const foodItem =
-      await FoodItem.findByIdAndUpdate(
-        id,
-        updateData,
-        {
-          new: true,
-          runValidators: true,
+      if (
+        updateData.rating === "" ||
+        !Number.isFinite(updateRating) ||
+        updateRating < 0 ||
+        updateRating > 5
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Rating must be between 0 and 5",
+        });
+      }
+
+      updateData.rating = updateRating;
+    }
+
+    // Validate boolean fields.
+    for (const field of ["isVeg", "isAvailable"]) {
+      if (updateData[field] !== undefined) {
+        const parsedValue = parseBoolean(updateData[field]);
+
+        if (parsedValue === null) {
+          return res.status(400).json({
+            success: false,
+            message: `Invalid ${field} value`,
+          });
         }
-      ).populate(
-        "restaurant",
-        RESTAURANT_FIELDS
-      );
+
+        updateData[field] = parsedValue;
+      }
+    }
+
+    const foodItem = await FoodItem.findByIdAndUpdate(
+      id,
+      { $set: updateData },
+      {
+        new: true,
+        runValidators: true,
+      }
+    ).populate("restaurant", RESTAURANT_FIELDS);
 
     if (!foodItem) {
       return res.status(404).json({
@@ -679,22 +600,17 @@ router.put("/:id", async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
-      message:
-        "Food item updated successfully",
+      message: "Food item updated successfully",
       foodItem,
     });
   } catch (error) {
-    console.error(
-      "UPDATE food error:",
-      error
-    );
+    console.error("UPDATE food error:", error);
 
-    res.status(400).json({
+    return res.status(400).json({
       success: false,
-      message:
-        "Failed to update food item",
+      message: "Failed to update food item",
       error: error.message,
     });
   }
@@ -703,9 +619,10 @@ router.put("/:id", async (req, res) => {
 // =====================================================
 // DELETE FOOD ITEM
 // DELETE /api/food/:id
+// ADMIN ONLY
 // =====================================================
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", authMiddleware, adminMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -716,8 +633,7 @@ router.delete("/:id", async (req, res) => {
       });
     }
 
-    const foodItem =
-      await FoodItem.findByIdAndDelete(id);
+    const foodItem = await FoodItem.findByIdAndDelete(id);
 
     if (!foodItem) {
       return res.status(404).json({
@@ -726,22 +642,16 @@ router.delete("/:id", async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
-      message:
-        "Food item deleted successfully",
+      message: "Food item deleted successfully",
     });
   } catch (error) {
-    console.error(
-      "DELETE food error:",
-      error
-    );
+    console.error("DELETE food error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
-      message:
-        "Failed to delete food item",
-      error: error.message,
+      message: "Failed to delete food item",
     });
   }
 });

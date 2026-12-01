@@ -1,145 +1,109 @@
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 const User = require("../models/User");
+const authMiddleware = require("../middleware/authMiddleware");
+const { sendResetOtpEmail } = require("../utils/sendEmail");
 
 const router = express.Router();
 
 // =====================================================
 // REGISTER
+// POST /api/auth/register
 // =====================================================
 
 router.post("/register", async (req, res) => {
   try {
-    const {
-      name,
-      email,
-      phone,
-      password,
-    } = req.body;
+    const { name, email, phone, password } = req.body;
 
-    // -------------------------------------------------
-    // VALIDATION
-    // -------------------------------------------------
-
-    if (!name || !email || !password) {
+    if (
+      !name ||
+      typeof name !== "string" ||
+      !email ||
+      typeof email !== "string" ||
+      !password ||
+      typeof password !== "string"
+    ) {
       return res.status(400).json({
         success: false,
-        message:
-          "Name, email and password are required.",
+        message: "Name, email and password are required.",
       });
     }
 
     if (password.length < 6) {
       return res.status(400).json({
         success: false,
-        message:
-          "Password must be at least 6 characters.",
+        message: "Password must be at least 6 characters.",
       });
     }
 
-    const normalizedEmail =
-      email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedName = name.trim();
 
-    // -------------------------------------------------
-    // CHECK EXISTING USER
-    // -------------------------------------------------
-
-    const existingUser =
-      await User.findOne({
-        email: normalizedEmail,
+    if (!normalizedName || !normalizedEmail) {
+      return res.status(400).json({
+        success: false,
+        message: "Name and email cannot be empty.",
       });
+    }
+
+    const existingUser = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (existingUser) {
       return res.status(409).json({
         success: false,
-        message:
-          "An account with this email already exists.",
+        message: "An account with this email already exists.",
       });
     }
 
-    // -------------------------------------------------
-    // HASH PASSWORD
-    // -------------------------------------------------
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    const hashedPassword =
-      await bcrypt.hash(password, 10);
-
-    // -------------------------------------------------
-    // CREATE USER
-    // -------------------------------------------------
-
+    // IMPORTANT:
+    // Public registration always creates a normal user.
+    // Never accept role from req.body.
     const user = new User({
-      name: name.trim(),
+      name: normalizedName,
       email: normalizedEmail,
-      phone: phone
-        ? phone.trim()
-        : "",
+      phone:
+        typeof phone === "string" ? phone.trim() : "",
       password: hashedPassword,
     });
 
-    const savedUser =
-      await user.save();
+    const savedUser = await user.save();
 
-    console.log(
-      "================================="
-    );
-
-    console.log(
-      "✅ USER REGISTERED"
-    );
-
-    console.log(
-      "Name:",
-      savedUser.name
-    );
-
-    console.log(
-      "Email:",
-      savedUser.email
-    );
-
-    console.log(
-      "================================="
-    );
+    console.log("USER REGISTERED:", savedUser.email);
 
     return res.status(201).json({
       success: true,
-      message:
-        "Registration successful.",
-
+      message: "Registration successful.",
       user: {
         id: savedUser._id,
         name: savedUser.name,
         email: savedUser.email,
         phone: savedUser.phone,
+        role: savedUser.role,
       },
     });
-
   } catch (error) {
-    console.error(
-      "❌ REGISTER ERROR:",
-      error
-    );
+    console.error("REGISTER ERROR:", error.message);
 
-    // MongoDB duplicate key
     if (error.code === 11000) {
       return res.status(409).json({
         success: false,
-        message:
-          "An account with this email already exists.",
+        message: "An account with this email already exists.",
       });
     }
 
     return res.status(500).json({
       success: false,
-      message:
-        "Registration failed.",
-
+      message: "Registration failed.",
       error:
-        process.env.NODE_ENV ===
-        "development"
+        process.env.NODE_ENV === "development"
           ? error.message
           : undefined,
     });
@@ -148,187 +112,102 @@ router.post("/register", async (req, res) => {
 
 // =====================================================
 // LOGIN
+// POST /api/auth/login
 // =====================================================
 
 router.post("/login", async (req, res) => {
   try {
-    const {
-      email,
-      password,
-    } = req.body;
+    const { email, password } = req.body;
 
-    console.log(
-      "================================="
-    );
-
-    console.log(
-      "🔐 LOGIN REQUEST"
-    );
-
-    console.log(
-      "Email:",
-      email
-    );
-
-    console.log(
-      "================================="
-    );
-
-    // -------------------------------------------------
-    // VALIDATION
-    // -------------------------------------------------
-
-    if (!email || !password) {
+    if (
+      !email ||
+      typeof email !== "string" ||
+      !password ||
+      typeof password !== "string"
+    ) {
       return res.status(400).json({
         success: false,
-        message:
-          "Email and password are required.",
+        message: "Email and password are required.",
       });
     }
 
-    const normalizedEmail =
-      email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase();
 
-    // -------------------------------------------------
-    // FIND USER
-    // -------------------------------------------------
-
-    const user =
-      await User.findOne({
-        email: normalizedEmail,
-      });
+    const user = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (!user) {
-      return res.status(404).json({
+      return res.status(401).json({
         success: false,
-        message:
-          "User not found.",
+        message: "Invalid email or password.",
       });
     }
 
-    // -------------------------------------------------
-    // CHECK PASSWORD
-    // -------------------------------------------------
-
-    const isPasswordCorrect =
-      await bcrypt.compare(
-        password,
-        user.password
-      );
+    const isPasswordCorrect = await bcrypt.compare(
+      password,
+      user.password
+    );
 
     if (!isPasswordCorrect) {
       return res.status(401).json({
         success: false,
-        message:
-          "Invalid email or password.",
+        message: "Invalid email or password.",
       });
     }
 
-    // -------------------------------------------------
-    // CHECK JWT SECRET
-    // -------------------------------------------------
-
     if (!process.env.JWT_SECRET) {
-      console.error(
-        "❌ JWT_SECRET is missing."
-      );
+      console.error("JWT_SECRET is missing.");
 
       return res.status(500).json({
         success: false,
-        message:
-          "Server authentication configuration is missing.",
+        message: "Server authentication configuration is missing.",
       });
     }
 
-    // -------------------------------------------------
-    // CREATE JWT
-    // -------------------------------------------------
-
-    const role =
-      user.role ||
-      (user.email === "admin@quickbite.com" ? "admin" : "user");
+    // Role comes ONLY from the MongoDB user document.
+    // No email-based Admin promotion.
+    const role = user.role;
 
     const token = jwt.sign(
       {
-        userId:
-          user._id.toString(),
-
-        email:
-          user.email,
-
-        role,
+        userId: user._id.toString(),
+        email: user.email,
+        role: role,
       },
-
       process.env.JWT_SECRET,
-
       {
         expiresIn: "7d",
       }
     );
 
-    // -------------------------------------------------
-    // LOGIN SUCCESS
-    // -------------------------------------------------
-
     console.log(
-      "================================="
-    );
-
-    console.log(
-      "✅ USER LOGIN SUCCESSFUL"
-    );
-
-    console.log(
-      "Name:",
-      user.name
-    );
-
-    console.log(
-      "Email:",
-      user.email
-    );
-
-    console.log(
-      "Role:",
+      "LOGIN SUCCESS:",
+      user.email,
+      "ROLE:",
       role
-    );
-
-    console.log(
-      "================================="
     );
 
     return res.status(200).json({
       success: true,
-
-      message:
-        "Login successful.",
-
+      message: "Login successful.",
       token,
-
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
         phone: user.phone,
-        role,
+        role: role,
       },
     });
-
   } catch (error) {
-    console.error(
-      "❌ LOGIN ERROR:",
-      error
-    );
+    console.error("LOGIN ERROR:", error.message);
 
     return res.status(500).json({
       success: false,
-
-      message:
-        "Login failed.",
-
+      message: "Login failed.",
       error:
-        process.env.NODE_ENV ===
-        "development"
+        process.env.NODE_ENV === "development"
           ? error.message
           : undefined,
     });
@@ -337,67 +216,26 @@ router.post("/login", async (req, res) => {
 
 // =====================================================
 // GET CURRENT USER
+// GET /api/auth/me
 // =====================================================
 
-router.get("/me", async (req, res) => {
+router.get("/me", authMiddleware, async (req, res) => {
   try {
-    const authHeader =
-      req.headers.authorization;
-
-    if (
-      !authHeader ||
-      !authHeader.startsWith("Bearer ")
-    ) {
-      return res.status(401).json({
-        success: false,
-        message:
-          "Authentication token is required.",
-      });
-    }
-
-    const token =
-      authHeader.split(" ")[1];
-
-    const decoded =
-      jwt.verify(
-        token,
-        process.env.JWT_SECRET
-      );
-
-    const user =
-      await User.findById(
-        decoded.userId
-      ).select("-password");
-
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message:
-          "User not found.",
-      });
-    }
-
     return res.status(200).json({
       success: true,
-
       user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
+        id: req.user.userId,
+        name: req.user.name,
+        email: req.user.email,
+        role: req.user.role,
       },
     });
-
   } catch (error) {
-    console.error(
-      "❌ GET CURRENT USER ERROR:",
-      error
-    );
+    console.error("GET CURRENT USER ERROR:", error.message);
 
-    return res.status(401).json({
+    return res.status(500).json({
       success: false,
-      message:
-        "Invalid or expired token.",
+      message: "Failed to get current user.",
     });
   }
 });
@@ -406,21 +244,10 @@ router.get("/me", async (req, res) => {
 // UPDATE USER PROFILE
 // PUT /api/auth/profile
 // =====================================================
-router.put("/profile", async (req, res) => {
+
+router.put("/profile", authMiddleware, async (req, res) => {
   try {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(401).json({
-        success: false,
-        message: "Authentication token is required.",
-      });
-    }
-
-    const token = authHeader.split(" ")[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    const user = await User.findById(decoded.userId);
+    const user = await User.findById(req.user.userId);
 
     if (!user) {
       return res.status(404).json({
@@ -431,11 +258,25 @@ router.put("/profile", async (req, res) => {
 
     const { name, phone } = req.body;
 
-    if (name && name.trim()) {
+    if (name !== undefined) {
+      if (typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: "Please enter a valid name.",
+        });
+      }
+
       user.name = name.trim();
     }
 
     if (phone !== undefined) {
+      if (typeof phone !== "string") {
+        return res.status(400).json({
+          success: false,
+          message: "Please enter a valid phone number.",
+        });
+      }
+
       user.phone = phone.trim();
     }
 
@@ -449,13 +290,15 @@ router.put("/profile", async (req, res) => {
         name: user.name,
         email: user.email,
         phone: user.phone,
+        role: user.role,
       },
     });
   } catch (error) {
-    console.error("❌ UPDATE PROFILE ERROR:", error);
+    console.error("UPDATE PROFILE ERROR:", error.message);
+
     return res.status(500).json({
       success: false,
-      message: error.message || "Failed to update profile.",
+      message: "Failed to update profile.",
     });
   }
 });
@@ -464,13 +307,12 @@ router.put("/profile", async (req, res) => {
 // FORGOT PASSWORD - SEND OTP
 // POST /api/auth/forgot-password
 // =====================================================
-const { sendResetOtpEmail } = require("../utils/sendEmail");
 
 router.post("/forgot-password", async (req, res) => {
   try {
     const { email } = req.body;
 
-    if (!email || !email.trim()) {
+    if (!email || typeof email !== "string" || !email.trim()) {
       return res.status(400).json({
         success: false,
         message: "Email address is required.",
@@ -478,46 +320,70 @@ router.post("/forgot-password", async (req, res) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail });
+
+    const user = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: "No QuickBite account exists with this email address.",
+        message:
+          "No QuickBite account exists with this email address.",
       });
     }
 
-    // Generate secure 6-digit numeric OTP
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    // Generate cryptographically secure 6-digit OTP.
+    const otp = crypto.randomInt(100000, 1000000).toString();
 
-    // Valid for 10 minutes
+    // OTP valid for 10 minutes.
     user.resetOtp = otp;
-    user.resetOtpExpires = new Date(Date.now() + 10 * 60 * 1000);
+    user.resetOtpExpires = new Date(
+      Date.now() + 10 * 60 * 1000
+    );
+
     await user.save();
 
-    console.log(`📧 Sending OTP ${otp} to ${normalizedEmail}...`);
-
     try {
-      await sendResetOtpEmail(normalizedEmail, otp, user.name || "Customer");
-      console.log(`✅ OTP email sent successfully to ${normalizedEmail}`);
+      await sendResetOtpEmail(
+        normalizedEmail,
+        otp,
+        user.name || "Customer"
+      );
+
+      console.log(
+        "PASSWORD RESET OTP EMAIL SENT:",
+        normalizedEmail
+      );
     } catch (mailError) {
-      console.error("❌ Nodemailer send error:", mailError);
+      console.error(
+        "OTP EMAIL ERROR:",
+        mailError.message
+      );
+
+      // Clear OTP if email delivery fails.
+      user.resetOtp = null;
+      user.resetOtpExpires = null;
+      await user.save();
+
       return res.status(500).json({
         success: false,
-        message: "Failed to send OTP email. Please check your email and try again.",
-        error: mailError.message,
+        message:
+          "Failed to send OTP email. Please try again.",
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "A 6-digit OTP has been sent to your email. Please check your inbox and spam folder.",
+      message:
+        "A 6-digit OTP has been sent to your email. Please check your inbox and spam folder.",
     });
   } catch (error) {
-    console.error("❌ FORGOT PASSWORD ERROR:", error);
+    console.error("FORGOT PASSWORD ERROR:", error.message);
+
     return res.status(500).json({
       success: false,
-      message: error.message || "An error occurred while sending OTP.",
+      message: "An error occurred while sending OTP.",
     });
   }
 });
@@ -526,11 +392,16 @@ router.post("/forgot-password", async (req, res) => {
 // VERIFY OTP
 // POST /api/auth/verify-otp
 // =====================================================
+
 router.post("/verify-otp", async (req, res) => {
   try {
     const { email, otp } = req.body;
 
-    if (!email || !otp) {
+    if (
+      !email ||
+      typeof email !== "string" ||
+      !otp
+    ) {
       return res.status(400).json({
         success: false,
         message: "Email and OTP code are required.",
@@ -540,7 +411,9 @@ router.post("/verify-otp", async (req, res) => {
     const normalizedEmail = email.trim().toLowerCase();
     const cleanOtp = String(otp).trim();
 
-    const user = await User.findOne({ email: normalizedEmail });
+    const user = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (!user) {
       return res.status(404).json({
@@ -552,7 +425,8 @@ router.post("/verify-otp", async (req, res) => {
     if (!user.resetOtp || !user.resetOtpExpires) {
       return res.status(400).json({
         success: false,
-        message: "No OTP was requested for this account or it has already been used.",
+        message:
+          "No OTP was requested for this account or it has already been used.",
       });
     }
 
@@ -572,10 +446,12 @@ router.post("/verify-otp", async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "OTP verified successfully. You can now set your new password.",
+      message:
+        "OTP verified successfully. You can now set your new password.",
     });
   } catch (error) {
-    console.error("❌ VERIFY OTP ERROR:", error);
+    console.error("VERIFY OTP ERROR:", error.message);
+
     return res.status(500).json({
       success: false,
       message: "An error occurred while verifying OTP.",
@@ -584,14 +460,21 @@ router.post("/verify-otp", async (req, res) => {
 });
 
 // =====================================================
-// RESET PASSWORD (UPDATE PASSWORD)
+// RESET PASSWORD
 // POST /api/auth/reset-password
 // =====================================================
+
 router.post("/reset-password", async (req, res) => {
   try {
     const { email, otp, newPassword } = req.body;
 
-    if (!email || !otp || !newPassword) {
+    if (
+      !email ||
+      typeof email !== "string" ||
+      !otp ||
+      !newPassword ||
+      typeof newPassword !== "string"
+    ) {
       return res.status(400).json({
         success: false,
         message: "Email, OTP and new password are required.",
@@ -601,14 +484,17 @@ router.post("/reset-password", async (req, res) => {
     if (newPassword.length < 6) {
       return res.status(400).json({
         success: false,
-        message: "Password must be at least 6 characters long.",
+        message:
+          "New password must be at least 6 characters long.",
       });
     }
 
     const normalizedEmail = email.trim().toLowerCase();
     const cleanOtp = String(otp).trim();
 
-    const user = await User.findOne({ email: normalizedEmail });
+    const user = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (!user) {
       return res.status(404).json({
@@ -620,7 +506,8 @@ router.post("/reset-password", async (req, res) => {
     if (!user.resetOtp || !user.resetOtpExpires) {
       return res.status(400).json({
         success: false,
-        message: "No active password reset request found. Please request a new OTP.",
+        message:
+          "No active password reset request found. Please request a new OTP.",
       });
     }
 
@@ -638,24 +525,35 @@ router.post("/reset-password", async (req, res) => {
       });
     }
 
-    // Hash the new password
-    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    const hashedPassword = await bcrypt.hash(
+      newPassword,
+      10
+    );
+
     user.password = hashedPassword;
+
+    // OTP can only be used once.
     user.resetOtp = null;
     user.resetOtpExpires = null;
+
     await user.save();
 
-    console.log(`✅ Password reset successfully for ${normalizedEmail}`);
+    console.log(
+      "PASSWORD RESET SUCCESS:",
+      normalizedEmail
+    );
 
     return res.status(200).json({
       success: true,
-      message: "Your password has been reset successfully! You can now log in.",
+      message:
+        "Your password has been reset successfully! You can now log in.",
     });
   } catch (error) {
-    console.error("❌ RESET PASSWORD ERROR:", error);
+    console.error("RESET PASSWORD ERROR:", error.message);
+
     return res.status(500).json({
       success: false,
-      message: error.message || "Failed to reset password. Please try again.",
+      message: "Failed to reset password. Please try again.",
     });
   }
 });
